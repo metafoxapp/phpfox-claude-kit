@@ -59,8 +59,8 @@ content_of() { # <file>: text to scan, with allowed tokens removed
     *.xlsx) python3 -c 'import sys, zipfile
 z = zipfile.ZipFile(sys.argv[1])
 for n in z.namelist(): sys.stdout.write(z.read(n).decode("utf-8", "replace") + "\n")' "$1" ;;
-    */plugin.json) sed -e 's#metafoxapp/claude-tools##g' -e '/^ *"name": "metafoxapp"$/d' "$1" ;;
-    *) sed -e 's#metafoxapp/claude-tools##g' "$1" ;;
+    */plugin.json) sed -e 's#metafoxapp/phpfox-claude-kit##g' -e '/^ *"name": "metafoxapp"$/d' "$1" ;;
+    *) sed -e 's#metafoxapp/phpfox-claude-kit##g' "$1" ;;
   esac
 }
 hits=""

@@ -1,4 +1,4 @@
-# Quy ước của repo claude-tools
+# Quy ước của repo phpfox-claude-kit
 
 Mọi quy ước dưới đây được `scripts/validate.sh` kiểm tra tự động (chạy trong CI). Sửa quy ước thì sửa cả script.
 
