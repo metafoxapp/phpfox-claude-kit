@@ -5,7 +5,7 @@ Công cụ dùng chung cho mọi role. Hiện có một tool: **queue**, hàng �
 ## Cài đặt
 
 ```
-/plugin marketplace add metafoxapp/claude-tools
+/plugin marketplace add metafoxapp/phpfox-claude-kit
 /plugin install yn-core@yn-tools
 ```
 

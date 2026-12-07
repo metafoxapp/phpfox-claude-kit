@@ -5,7 +5,7 @@ Công cụ cho role QC, phủ cả quy trình từ requirement tới release: ph
 ## Cài đặt
 
 ```
-/plugin marketplace add metafoxapp/claude-tools
+/plugin marketplace add metafoxapp/phpfox-claude-kit
 /plugin install yn-qc@yn-tools
 ```
 
