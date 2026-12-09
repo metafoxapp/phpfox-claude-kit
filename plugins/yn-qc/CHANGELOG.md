@@ -1,5 +1,9 @@
 # Changelog: yn-qc
 
+## 0.3.1
+
+- `checklist-gen`: thêm quy tắc phạm vi QC mặc định khi thiết kế test case. Checklist web không viết TC cho API, Console log, webhook. Checklist mobile không viết TC cho setting trong AdminCP (setting chỉ nêu ở bước điều kiện). Requirement chỉ kiểm được bằng các cách đó vẫn nằm trong `REQS`, lý do ghi ở `scope_note`. TC cũ thuộc nhóm này để N/A với note "Out of QC scope", không xóa.
+
 ## 0.3.0
 
 - Skill mới `copilot-run`: điểm vào chung của plugin. Nó xác định feature đang ở bước nào của vòng đời QC (hiểu requirement, thiết kế scenario, dựng checklist, chạy test, ghi kết quả, log lỗi, xử lý thay đổi, quyết định release), chọn skill cho bước tiếp theo và chuyển kết quả của bước trước sang bước sau.

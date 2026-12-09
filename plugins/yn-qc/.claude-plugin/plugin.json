@@ -1,6 +1,6 @@
 {
   "name": "yn-qc",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "YN QC toolkit: a copilot that routes the QC life cycle, requirement review, release go/no-go, QC checklist + RTM (Excel), open questions, Jira tickets, UI-only retest rounds, test-run summaries.",
   "author": {
     "name": "metafoxapp"
