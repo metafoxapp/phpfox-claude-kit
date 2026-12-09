@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# chat init/send: channel is required per project, the webhook never comes from the project.
+# chat init/send: a channel is required, each user sets it (session or local file), nothing is committed.
 set -u
 PLUGIN="$(cd "$(dirname "$0")/../../plugins/yn-core" && pwd)"
 C="$PLUGIN/scripts/chat"
@@ -15,12 +15,15 @@ export YN_CHAT_ENV_FILE="$d/none.env"
 
 echo "no channel"
 out=$(YN_CHAT_DRY_RUN=1 bash "$C/send.sh" "hello" 2>&1); assert_eq "2" "$?" "send fails without a channel"
-case "$out" in *"every project must set one"*) pass "says a channel is required" ;; *) fail "message: $out" ;; esac
+case "$out" in *"no chat channel for this project"*) pass "says a channel is required" ;; *) fail "message: $out" ;; esac
 
 echo "init"
 bash "$C/init.sh" "not a channel" >/dev/null 2>&1; assert_eq "2" "$?" "rejects a bad channel"
 bash "$C/init.sh" chat12345 >/dev/null 2>&1; assert_eq "0" "$?" "writes the channel"
 assert_eq "channel: chat12345" "$(grep '^channel:' .yn/chat/config.yaml)" "config holds the channel"
+assert_eq "" "$(git status --porcelain)" "the config is not visible to git"
+bash "$C/init.sh" chat12345 >/dev/null 2>&1
+assert_eq "1" "$(grep -cxF '.yn/chat/' .git/info/exclude)" "exclude entry added once"
 
 echo "send"
 out=$(YN_CHAT_DRY_RUN=1 bash "$C/send.sh" "line one" 2>&1); assert_eq "0" "$?" "dry run succeeds"
@@ -30,6 +33,9 @@ case "$out" in *"from stdin"*) pass "reads the message from stdin" ;; *) fail "s
 YN_CHAT_DRY_RUN=1 bash "$C/send.sh" "   " >/dev/null 2>&1; assert_eq "2" "$?" "rejects an empty message"
 out=$(YN_CHAT_CHANNEL=chat777 YN_CHAT_DRY_RUN=1 bash "$C/send.sh" x 2>&1)
 case "$out" in *"channel chat777"*) pass "YN_CHAT_CHANNEL overrides the file" ;; *) fail "override: $out" ;; esac
+out=$(YN_CHAT_CHANNEL=chat777 YN_CHAT_DRY_RUN=1 bash "$C/send.sh" --channel chat888 "per session" 2>&1)
+case "$out" in *"channel chat888"*"per session"*) pass "--channel wins for the session" ;; *) fail "--channel: $out" ;; esac
+YN_CHAT_DRY_RUN=1 bash "$C/send.sh" --channel "bad one" x >/dev/null 2>&1; assert_eq "2" "$?" "--channel rejects a bad id"
 
 echo "webhook"
 bash "$C/send.sh" "hello" >/dev/null 2>&1; assert_eq "3" "$?" "send fails without a webhook"

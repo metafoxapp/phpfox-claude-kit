@@ -2,9 +2,9 @@
 
 ## 0.2.0
 
-- Tool mới **chat**: mỗi project có một channel chat riêng, Claude gửi tin vào đó.
-- `chat-init <channel>` ghi channel vào `.yn/chat/config.yaml`. ID channel không phải bí mật nên file này được commit.
-- `chat-add <message>` gửi một tin vào channel của project. Project chưa có channel thì lệnh dừng với mã 2, không gửi sang channel khác.
+- Tool mới **chat**: mỗi project bắt buộc có một channel chat, do từng người dùng hoặc từng phiên tự cấu hình. Claude gửi tin vào đó.
+- `chat-init <channel>` ghi channel của người dùng cho project vào `.yn/chat/config.yaml`. File này là của riêng từng người: được thêm vào `.git/info/exclude`, không commit.
+- `chat-add [--channel <channel>] <message>` gửi một tin. Thứ tự chọn channel: `--channel` (phiên này), `YN_CHAT_CHANNEL`, rồi `.yn/chat/config.yaml`. Chưa có channel thì lệnh dừng với mã 2, không tự chọn channel khác.
 - Webhook là của từng người và không bao giờ nằm trong project: đọc từ `YN_CHAT_WEBHOOK` hoặc `BITRIX_WEBHOOK` trong môi trường, hoặc từ `~/private-env.env`. Script không in webhook ra.
 - `chat-add` không đặt `disable-model-invocation`, để Claude tự báo vào chat khi người dùng hoặc hướng dẫn của project yêu cầu. Đây là ngoại lệ có chủ ý so với `docs/CONVENTIONS.md` mục 3.
 

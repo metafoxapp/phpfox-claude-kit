@@ -2,10 +2,11 @@
 # Shared helpers for yn-core chat scripts. Source this file; do not execute it.
 # Compatible with bash 3.2 (macOS default).
 #
-# Two settings, kept apart on purpose:
-#   channel  not a secret, one per project, committed in .yn/chat/config.yaml
-#   webhook  a secret, one per person, never committed: read from the environment
-#            or from a private env file outside the project
+# Two settings, both chosen by each user, neither committed:
+#   channel  not a secret. Required for every project. Set per session (--channel,
+#            YN_CHAT_CHANNEL) or per user in .yn/chat/config.yaml, which stays local.
+#   webhook  a secret, one per person: read from the environment or from a private
+#            env file outside the project
 
 yn_chat_root() {
   local common
@@ -24,11 +25,11 @@ yn_chat_die() { echo "yn-chat: $*" >&2; exit "${2:-1}"; }
 
 # yn_chat_channel: prints the project channel, or exits 2 when the project has none.
 yn_chat_channel() {
-  local c="${YN_CHAT_CHANNEL:-}"
+  local c="${1:-${YN_CHAT_CHANNEL:-}}"
   if [ -z "$c" ] && [ -f "$YN_CHAT_CONFIG" ]; then
     c=$(sed -n 's/^channel:[[:space:]]*//p' "$YN_CHAT_CONFIG" | head -1 | tr -d "\"'[:space:]")
   fi
-  [ -n "$c" ] || yn_chat_die "this project has no chat channel: every project must set one (run /yn-core:chat-init <channel>)" 2
+  [ -n "$c" ] || yn_chat_die "no chat channel for this project: each user sets one per project (run /yn-core:chat-init <channel>) or per session (--channel <channel>)" 2
   echo "$c" | grep -Eq '^(chat)?[0-9]+$' || yn_chat_die "channel '$c' is not a dialog id (expected chat<number> or a user id)" 2
   echo "$c"
 }

@@ -24,17 +24,19 @@ Công cụ dùng chung cho mọi role. Hiện có hai tool: **queue**, hàng đ�
 
 ## Chat của project
 
-Mỗi project bắt buộc có một channel chat riêng. Claude gửi tin vào đó khi xong việc, khi có cổng chờ người duyệt hoặc khi bị chặn.
+Mỗi project bắt buộc có một channel chat, và channel do từng người dùng hoặc từng phiên tự cấu hình. Claude gửi tin vào đó khi xong việc, khi có cổng chờ người duyệt hoặc khi bị chặn.
 
 | Lệnh | Việc |
 |---|---|
-| `/yn-core:chat-init <channel>` | Ghi channel của project vào `.yn/chat/config.yaml` |
-| `/yn-core:chat-add <nội dung>` | Gửi một tin vào channel của project |
+| `/yn-core:chat-init <channel>` | Ghi channel của bạn cho project này vào `.yn/chat/config.yaml` |
+| `/yn-core:chat-add <nội dung>` | Gửi một tin vào channel đã cấu hình |
+| `/yn-core:chat-add --channel <channel> <nội dung>` | Gửi vào một channel khác cho riêng phiên này |
 
-- **Channel** không phải bí mật: lấy từ link chat (giá trị `IM_DIALOG`, ví dụ `chat12345`) và **commit** `.yn/chat/config.yaml` để cả team dùng chung.
+- **Channel** không phải bí mật: lấy từ link chat (giá trị `IM_DIALOG`, ví dụ `chat12345`). Nó là thiết lập cá nhân: `.yn/chat/config.yaml` được thêm vào `.git/info/exclude` và **không commit**.
+- Thứ tự chọn channel: `--channel` của phiên, biến `YN_CHAT_CHANNEL`, rồi `.yn/chat/config.yaml`.
 - **Webhook** là của từng người và là bí mật: đặt `YN_CHAT_WEBHOOK` (hoặc `BITRIX_WEBHOOK`) trong môi trường hoặc trong `~/private-env.env` với quyền `600`. Không commit, không dán vào cuộc trò chuyện. Webhook là inbound webhook của Bitrix24 có quyền `im`.
 - Tin nhắn hiện dưới tên người sở hữu webhook, và người đó phải là thành viên của channel.
-- Project chưa có channel thì `chat-add` dừng và báo chạy `chat-init`; nó không gửi sang channel khác.
+- Chưa có channel thì `chat-add` dừng và hỏi bạn; nó không tự chọn channel khác.
 
 ## Quy trình
 

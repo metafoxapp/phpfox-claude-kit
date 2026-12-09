@@ -64,8 +64,8 @@ Các role `dev`, `pm`, `design`, `ops` đã có trong quy ước nhưng chưa c�
 | `/yn-core:queue-triage` | Phân nhóm task, chuyển sang `ready` |
 | `/yn-core:queue-run` | Làm các task `ready`: theo nhóm, song song mỗi nhóm một worktree, hoặc autorun |
 | `/yn-core:queue-status` | Số task theo trạng thái và theo nhóm |
-| `/yn-core:chat-init` | Ghi channel chat của project (mỗi project một channel) |
-| `/yn-core:chat-add` | Gửi một tin vào channel chat của project |
+| `/yn-core:chat-init` | Ghi channel chat của bạn cho project (thiết lập cá nhân, không commit) |
+| `/yn-core:chat-add` | Gửi một tin vào channel chat đã cấu hình cho project hoặc cho phiên |
 
 Kèm agent `queue-worker` và một Stop hook cho chế độ autorun.
 

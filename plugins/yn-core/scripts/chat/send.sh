@@ -1,15 +1,21 @@
 #!/usr/bin/env bash
 # Posts one message to the chat channel of this project.
-# Usage: send.sh "<message>"      or      echo "<message>" | send.sh
+# Usage: send.sh [--channel <channel>] "<message>"      or      echo "<message>" | send.sh
+# Channel, first match wins: --channel (this session), YN_CHAT_CHANNEL, .yn/chat/config.yaml.
 # Exit: 0 sent, 2 no channel or bad input, 3 no webhook, 4 the chat refused the message.
 # YN_CHAT_DRY_RUN=1 prints what would be sent and does not call the chat.
 set -uo pipefail
 . "$(dirname "$0")/common.sh"
 
+arg_channel=""
+if [ "${1:-}" = "--channel" ]; then
+  [ -n "${2:-}" ] || yn_chat_die "--channel needs a value" 2
+  arg_channel="$2"; shift 2
+fi
 if [ "$#" -gt 0 ]; then msg="$*"; else msg=$(cat); fi
 [ -n "$(printf '%s' "$msg" | tr -d '[:space:]')" ] || yn_chat_die "empty message" 2
 
-channel=$(yn_chat_channel) || exit $?
+channel=$(yn_chat_channel "$arg_channel") || exit $?
 
 if [ "${YN_CHAT_DRY_RUN:-0}" = "1" ]; then
   echo "dry run: channel $channel"
