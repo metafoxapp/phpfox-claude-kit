@@ -94,6 +94,11 @@ For a whole document set (PRD + decisions + permission rules + design), or to re
    - Expected must be checkable; quote the exact message when the PRD has one; join several results with ";".
    - Priority and Type: use the criteria and values defined in `/yn-qc:requirement-review` (Critical = release gate, must PASS to release).
    - Mobile test cases go last in their epic, scenario ending "… on mobile".
+   - **QC scope (team default, applies to every checklist):**
+     - **Web** checklist: no test cases for API calls (endpoints, response bodies, status codes), the browser Console log, or webhooks. QC tests through the UI only; developers cover these.
+     - **Mobile** checklist: no test cases for AdminCP settings. When a mobile test case depends on a setting, name it in the first step as a precondition ("Admin has enabled X"); it is not a test case of its own.
+     - A requirement testable only in those ways still goes into `REQS` without a test case; say why in `PROJECT.scope_note` (e.g. "Out of QC scope: API, Console log, webhooks (web); AdminCP settings (mobile) – verified by dev.") so its NO COVERAGE in the RTM has a reason.
+     - An existing checklist that already has such test cases: never delete them (section C); set N/A with the note "Out of QC scope".
 3. Where the PRD is ambiguous or contradicts itself → create an OQ and list the affected TCs in its `tcs` (and mention it in the expected, e.g. "(pending Q-SHP-01)") instead of guessing the expected result. `kind="Conflict"` when sources of equal standing disagree (list each side in `options` with its source), `kind="Gap"` when information is missing. A decision that overrides the PRD is not a Conflict: write the expected result from the decision and cite it. IDs: `Q-<PREFIX>-NN` (e.g. `Q-SHP-01`) in every skill of this plugin. Never reuse an ID.
 4. Fill `ACCOUNTS` with one row per role you test with.
 5. Build, check, deliver (sections D, F).
